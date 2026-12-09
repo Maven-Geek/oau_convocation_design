@@ -37,6 +37,7 @@ button{font:inherit;font-weight:600;background:var(--ac);color:var(--acf);border
 <label>Your photo<input type="file" id="ph" accept="image/*"></label>
 <p class="er" id="er" role="alert" hidden></p>
 <label>Full name<input id="nm" value="Surname Firstname Middlename" autocomplete="off"></label>
+<label>Degree (optional, goes before the course)<input id="dg" value="" placeholder="e.g. B.Sc." autocomplete="off"></label>
 <label>Course<input id="co" value="Course of Study" autocomplete="off"></label>
 <label>Honour line (optional)<input id="hn" value="" placeholder="e.g. Best Graduating Student" autocomplete="off"></label>
 <div class="r">
@@ -78,9 +79,9 @@ const m=/^(\d+)\s*(.*)$/.exec($('cv').value.trim())||['','50','th'];
 x.font='500 58px "Playfair Display"';const a=x.measureText(m[1]).width;x.font='500 32px "Playfair Display"';const b=x.measureText(m[2]).width;
 const sx=1043-(a+b)/2;x.textAlign='left';x.font='500 58px "Playfair Display"';x.fillText(m[1],sx,102);x.font='500 32px "Playfair Display"';x.fillText(m[2],sx+a,82);
 x.font='700 19px Montserrat';T('CONVOCATION',1043,126,1.2,'c');T('CEREMONY',1043,144,1.2,'c');
-const nm=($('nm').value.trim()||' ').toUpperCase(),co=($('co').value.trim()||' ').toUpperCase(),yr=$('yr').value.trim(),hn=$('hn').value.trim().toUpperCase(),dy=hn?36:0;
+const nm=($('nm').value.trim()||' ').toUpperCase(),co=($('co').value.trim()||' ').toUpperCase(),yr=$('yr').value.trim(),hn=$('hn').value.trim().toUpperCase(),dy=hn?36:0,dg=$('dg').value.trim();
 x.fillStyle='#111';x.font='700 47px Tinos';let fs=47,w=mw(nm,1.5);if(w>1030)fs=47*1030/w;x.font='700 '+fs+'px Tinos';T(nm,W/2,1138,1.5,'c');
-x.font='400 27px Tinos';T(co,W/2,1178,1.5,'c');if(hn){x.font='700 23px Tinos';T(hn,W/2,1212,1.5,'c')}
+const ct=(dg?dg+' ':'')+co;x.font='400 27px Tinos';let cs=27,cw=mw(ct,1.5);if(cw>1030)cs=27*1030/cw;x.font='400 '+cs+'px Tinos';T(ct,W/2,1178,1.5,'c');if(hn){x.font='700 23px Tinos';T(hn,W/2,1212,1.5,'c')}
 x.strokeStyle='#222';x.fillStyle='#222';x.lineWidth=2;x.beginPath();x.moveTo(400,1196+dy);x.lineTo(770,1196+dy);x.stroke();
 [400,770].forEach(d=>{x.beginPath();x.moveTo(d,1191+dy);x.lineTo(d+5,1196+dy);x.lineTo(d,1201+dy);x.lineTo(d-5,1196+dy);x.fill()});
 x.fillStyle='#111';x.font='400 31px Tinos';T('CLASS OF '+yr,W/2,1238+dy,1.5,'c');
@@ -89,7 +90,7 @@ const sf=Math.min(100*545/x.measureText(VC()).width,92);x.font=sf+'px "'+f+'"';x
 x.font='700 13px Tinos';T('VICE-CHANCELLOR',W/2,1331+dy,.4,'c');
 }
 let tk=0;
-async function go(){const k=++tk,tx=$('nm').value+$('co').value+$('cv').value+$('yr').value+$('hn').value+VC()+'0123456789';
+async function go(){const k=++tk,tx=$('nm').value+$('co').value+$('cv').value+$('yr').value+$('hn').value+$('dg').value+VC()+'0123456789';
 await Promise.all(['700 40px Tinos','400 30px Tinos','700 20px Montserrat','500 60px "Playfair Display"','80px "'+$('sig').value+'"'].map(s=>document.fonts.load(s,tx).catch(()=>0)));
 if(k===tk)draw()}
 const bad=()=>{$('er').textContent='This image format isn’t supported by your browser. Please upload a JPG or PNG.';$('er').hidden=false};
